@@ -8,7 +8,6 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.sql.Timestamp;
-import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -22,12 +21,13 @@ public class Weights {
 
     @Column(name = "weight_before")
     private Double weightBefore;
+
     @Column(name = "weight_after")
     private Double weightAfter;
 
     @CreationTimestamp
     private Timestamp createdAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Users user;
 }

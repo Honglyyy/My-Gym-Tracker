@@ -3,6 +3,7 @@ package com.ly.lygymprogress.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -19,6 +20,6 @@ public class Users {
     private Long age;
     private Double height;
 
-    @OneToMany(mappedBy = "user")
-    private List<Weights> weights;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Weights> weights = new ArrayList<>();
 }

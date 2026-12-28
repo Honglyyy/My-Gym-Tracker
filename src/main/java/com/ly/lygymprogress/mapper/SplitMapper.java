@@ -1,6 +1,8 @@
 package com.ly.lygymprogress.mapper;
 
 import com.ly.lygymprogress.dto.SplitResponseDto;
+import com.ly.lygymprogress.dto.SplitSessionResponseDto;
+import com.ly.lygymprogress.model.SplitSession;
 import com.ly.lygymprogress.model.Splits;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -13,7 +15,7 @@ public class SplitMapper {
     private final WorkoutSessionMapper workoutSessionMapper;
     private final ExerciseMapper exerciseMapper;
 
-    public SplitResponseDto toDto(Splits split){
+    public SplitResponseDto toDto(Splits split) {
         return SplitResponseDto.builder()
                 .id(split.getId())
                 .splitName(split.getSplitName())
@@ -26,15 +28,13 @@ public class SplitMapper {
                 .build();
     }
 
-    private com.ly.lygymprogress.dto.SplitSessionResponseDto toSessionDto(com.ly.lygymprogress.model.SplitSession session) {
-        return com.ly.lygymprogress.dto.SplitSessionResponseDto.builder()
+    private SplitSessionResponseDto toSessionDto(SplitSession session) {
+        return SplitSessionResponseDto.builder()
                 .id(session.getId())
                 .sessionName(session.getSessionName())
                 .exercises(session.getExercises() != null
-                        ? session.getExercises().stream().map(exerciseMapper::toDto).toList()
+                        ? session.getExercises().stream().map(exerciseMapper::toSummaryDto).toList()
                         : Collections.emptyList())
                 .build();
     }
-
-
 }

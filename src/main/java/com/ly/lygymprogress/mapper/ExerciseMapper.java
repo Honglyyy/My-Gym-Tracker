@@ -17,18 +17,33 @@ public class ExerciseMapper {
             return null;
         }
 
-        String muscleGroupName = null;
-        if (exercises.getMuscleGroup() != null && exercises.getMuscleGroup().getMuscleGroups() != null) {
-            muscleGroupName = exercises.getMuscleGroup().getMuscleGroups().name();
+        return ExerciseResponseDto.builder()
+                .id(exercises.getId())
+                .exerciseName(exercises.getExerciseName())
+                .muscleGroup(extractMuscleGroupName(exercises))
+                .workoutSets(exercises.getWorkoutSets() != null
+                        ? exercises.getWorkoutSets().stream().map(workoutSetMapper::toDto).toList()
+                        : Collections.emptyList())
+                .build();
+    }
+
+    public ExerciseResponseDto toSummaryDto(Exercises exercises) {
+        if (exercises == null) {
+            return null;
         }
 
         return ExerciseResponseDto.builder()
                 .id(exercises.getId())
                 .exerciseName(exercises.getExerciseName())
-                .muscleGroup(muscleGroupName)
-                .workoutSets(exercises.getWorkoutSets() != null
-                        ? exercises.getWorkoutSets().stream().map(workoutSetMapper::toDto).toList()
-                        : Collections.emptyList())
+                .muscleGroup(extractMuscleGroupName(exercises))
+                .workoutSets(Collections.emptyList())
                 .build();
+    }
+
+    private String extractMuscleGroupName(Exercises exercises) {
+        if (exercises.getMuscleGroup() != null && exercises.getMuscleGroup().getMuscleGroups() != null) {
+            return exercises.getMuscleGroup().getMuscleGroups().name();
+        }
+        return null;
     }
 }

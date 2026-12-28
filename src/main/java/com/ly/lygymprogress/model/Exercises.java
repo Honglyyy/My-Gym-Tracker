@@ -3,6 +3,7 @@ package com.ly.lygymprogress.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -18,12 +19,12 @@ public class Exercises {
     @Column(name = "exercise_name")
     private String exerciseName;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private MuscleGroups muscleGroup;
 
     @ManyToMany(mappedBy = "exercises")
-    private List<SplitSession> sessions;
+    private List<SplitSession> sessions = new ArrayList<>();
 
     @OneToMany(mappedBy = "exercise", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<WorkoutSets> workoutSets;
+    private List<WorkoutSets> workoutSets = new ArrayList<>();
 }

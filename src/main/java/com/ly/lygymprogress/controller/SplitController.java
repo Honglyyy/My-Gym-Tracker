@@ -3,7 +3,9 @@ package com.ly.lygymprogress.controller;
 import com.ly.lygymprogress.dto.SplitRequestDto;
 import com.ly.lygymprogress.dto.SplitResponseDto;
 import com.ly.lygymprogress.service.SplitService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,19 +18,23 @@ public class SplitController {
     private final SplitService splitService;
 
     @GetMapping("/splits")
-    ResponseEntity<List<SplitResponseDto>> findSplits(){
+    public ResponseEntity<List<SplitResponseDto>> findSplits() {
         return ResponseEntity.ok(splitService.findSplits());
     }
 
     @PostMapping("/splits")
-    ResponseEntity<SplitResponseDto> addSplit(@RequestBody SplitRequestDto dto){return ResponseEntity.ok(splitService.addSplit(dto));}
+    public ResponseEntity<SplitResponseDto> addSplit(@Valid @RequestBody SplitRequestDto dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(splitService.addSplit(dto));
+    }
 
     @PutMapping("/splits/{id}")
-    ResponseEntity<SplitResponseDto> updateSplit(@PathVariable Long id, @RequestBody SplitRequestDto dto){return ResponseEntity.ok(splitService.updateSplit(id,dto));}
+    public ResponseEntity<SplitResponseDto> updateSplit(@PathVariable Long id, @Valid @RequestBody SplitRequestDto dto) {
+        return ResponseEntity.ok(splitService.updateSplit(id, dto));
+    }
 
     @DeleteMapping("/splits/{id}")
-    ResponseEntity<String> deleteSplit(@PathVariable Long id){
+    public ResponseEntity<Void> deleteSplit(@PathVariable Long id) {
         splitService.deleteSplit(id);
-        return ResponseEntity.ok("Split is deleted");
+        return ResponseEntity.noContent().build();
     }
 }

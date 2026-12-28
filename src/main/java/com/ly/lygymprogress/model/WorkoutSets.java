@@ -13,10 +13,10 @@ public class WorkoutSets {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Exercises exercise;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private WorkoutSessions workoutSession;
 
     private String reps;

@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -21,9 +22,9 @@ public class WorkoutSessions {
 
     private LocalDate sessionDate;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Splits split;
 
     @OneToMany(mappedBy = "workoutSession", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<WorkoutSets> workoutSets;
+    private List<WorkoutSets> workoutSets = new ArrayList<>();
 }

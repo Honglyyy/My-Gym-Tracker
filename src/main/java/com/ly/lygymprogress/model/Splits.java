@@ -3,6 +3,7 @@ package com.ly.lygymprogress.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -18,8 +19,8 @@ public class Splits {
     private String splitName;
 
     @OneToMany(mappedBy = "split", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<SplitSession> sessions;
+    private List<SplitSession> sessions = new ArrayList<>();
 
-    @OneToMany(mappedBy = "split")
-    private List<WorkoutSessions> workoutSessions;
+    @OneToMany(mappedBy = "split", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<WorkoutSessions> workoutSessions = new ArrayList<>();
 }

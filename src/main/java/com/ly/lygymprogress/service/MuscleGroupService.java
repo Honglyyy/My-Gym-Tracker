@@ -1,10 +1,10 @@
 package com.ly.lygymprogress.service;
 
 import com.ly.lygymprogress.dto.MuscleGroupResponseDto;
-import com.ly.lygymprogress.model.MuscleGroups;
 import com.ly.lygymprogress.repository.MuscleGroupsRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -13,7 +13,8 @@ import java.util.List;
 public class MuscleGroupService {
     private final MuscleGroupsRepository muscleGroupsRepository;
 
-    public List<MuscleGroupResponseDto> findMuscleGroups(){
+    @Transactional(readOnly = true)
+    public List<MuscleGroupResponseDto> findMuscleGroups() {
         return muscleGroupsRepository.findAll().stream()
                 .map(mg -> MuscleGroupResponseDto.builder()
                         .id(mg.getId())
@@ -21,5 +22,4 @@ public class MuscleGroupService {
                         .build())
                 .toList();
     }
-
 }

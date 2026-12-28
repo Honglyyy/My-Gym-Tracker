@@ -3,6 +3,7 @@ package com.ly.lygymprogress.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -17,7 +18,7 @@ public class SplitSession {
 
     private String sessionName;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "split_id")
     private Splits split;
 
@@ -27,5 +28,5 @@ public class SplitSession {
             joinColumns = @JoinColumn(name = "split_session_id"),
             inverseJoinColumns = @JoinColumn(name = "exercise_id")
     )
-    private List<Exercises> exercises;
+    private List<Exercises> exercises = new ArrayList<>();
 }
